@@ -1,0 +1,327 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}"
+  />
+
+  <title>Portfólio do Thiago</title>
+</head>
+
+<body>
+
+  <!-- MENU -->
+  <header class="header">
+    <nav class="header__nav main-nav">
+      <ul class="main-nav__list main-list">
+
+        <li class="main-list__item list-item">
+          <a class="list-item__link" href="#home">INÍCIO</a>
+        </li>
+
+        <li class="main-list__item list-item">
+          <a class="list-item__link" href="#about">SOBRE</a>
+        </li>
+
+        <li class="main-list__item list-item">
+          <a class="list-item__link" href="#skills">MINHAS HABILIDADES</a>
+        </li>
+
+        <li class="main-list__item list-item">
+          <a class="list-item__link" href="#feedback">FEEDBACK</a>
+        </li>
+
+      </ul>
+    </nav>
+  </header>
+
+  <main class="main">
+
+    <!-- INÍCIO -->
+    <section class="main__home home" id="home">
+
+      <h1 class="home__title">THIAGO</h1>
+
+      <p class="home__subtitle">
+        ESTUDANTE DE PROGRAMAÇÃO | PYTHON | DESENVOLVIMENTO WEB
+      </p>
+
+    </section>
+
+    <!-- SOBRE MIM -->
+    <section class="main__about about" id="about">
+
+      <h2 class="about__title">SOBRE MIM</h2>
+
+      <div class="about__info info-block">
+
+        <p class="info-block__text">
+          Olá! Sou Thiago, tenho 13 anos e gosto muito de
+          tecnologia, programação e jogos.
+          <br><br>
+          Estou aprendendo Python e essa experiência está sendo
+          ótima! A cada projeto, descubro coisas novas e
+          desenvolvo minhas habilidades.
+          <br><br>
+          Meu objetivo é continuar aprendendo programação,
+          melhorar meus conhecimentos e, no futuro,
+          desenvolver meus próprios jogos e aplicativos.
+        </p>
+
+        <img
+          class="info-block__img"
+          src="{{ url_for('static', filename='img/thiago.jpg') }}"
+          alt="Ilustração Cyberpunk de programação"
+          width="350"
+        />
+
+      </div>
+    </section>
+
+    <!-- HABILIDADES -->
+    <section class="main__skills skills" id="skills">
+
+      <h2 class="skills__title">MINHAS HABILIDADES</h2>
+
+      <form action="/#project" method="POST">
+
+        <ul class="skills__list skills-list">
+
+          <!-- PYTHON -->
+          <li class="skills-list__skill skill">
+
+            <img
+              class="skill__img"
+              src="{{ url_for('static', filename='img/python.png') }}"
+              alt="Python"
+              width="150"
+              height="150"
+            />
+
+            <span class="skill__info">
+              Python: condições, listas, dicionários
+              e criação de programas.
+            </span>
+
+            <input
+              class="skill__button"
+              type="submit"
+              name="button_python"
+              value="VER PROJETO"
+            />
+
+          </li>
+
+          <!-- DISCORD -->
+          <li class="skills-list__skill skill">
+
+            <img
+              class="skill__img"
+              src="{{ url_for('static', filename='img/discord.png') }}"
+              alt="Discord"
+              width="150"
+              height="150"
+            />
+
+            <span class="skill__info">
+              Tecnologia, comunidades e interesse
+              por jogos e bots.
+            </span>
+
+            <input
+              class="skill__button"
+              type="submit"
+              name="button_discord"
+              value="VER PROJETO"
+            />
+
+          </li>
+
+          <!-- HTML E CSS -->
+          <li class="skills-list__skill skill">
+
+            <img
+              class="skill__img"
+              src="{{ url_for('static', filename='img/html.png') }}"
+              alt="HTML e CSS"
+              width="150"
+              height="150"
+            />
+
+            <span class="skill__info">
+              HTML e CSS: criação de páginas,
+              cores, estilos e layouts.
+            </span>
+
+            <input
+              class="skill__button"
+              type="submit"
+              name="button_html"
+              value="VER PROJETO"
+            />
+
+          </li>
+
+          <!-- BANCO DE DADOS -->
+          <li class="skills-list__skill skill">
+
+            <img
+              class="skill__img"
+              src="{{ url_for('static', filename='img/db.webp') }}"
+              alt="Banco de dados"
+              width="150"
+              height="150"
+            />
+
+            <span class="skill__info">
+              SQLite e SQLAlchemy: armazenamento
+              de informações em projetos Flask.
+            </span>
+
+            <input
+              class="skill__button"
+              type="submit"
+              name="button_db"
+              value="VER PROJETO"
+            />
+
+          </li>
+
+        </ul>
+      </form>
+
+      <!-- PROJETOS DINÂMICOS -->
+      <div id="project">
+
+        <!-- PROJETO PYTHON -->
+        {% if button_python %}
+        <div class="skills__project project">
+
+          <h2>Meu Projeto Python</h2>
+
+          <img
+            class="project__img"
+            src="{{ url_for('static', filename='img/python-project.png') }}"
+            alt="Projeto Python"
+            width="500"
+          />
+
+          <p>
+            Um dos meus projetos desenvolvidos com Python!
+          </p>
+
+          <p>Em breve, vou adicionar o link do projeto.</p>
+
+        </div>
+        {% endif %}
+
+
+        <!-- PROJETO DISCORD -->
+        {% if button_discord %}
+        <div class="skills__project project">
+
+          <h2>Discord</h2>
+
+          <p>
+            Tenho interesse em aprender a criar bots
+            e ferramentas para comunidades do Discord.
+          </p>
+
+        </div>
+        {% endif %}
+
+
+        <!-- PROJETO HTML E CSS -->
+        {% if button_html %}
+        <div class="skills__project project">
+
+          <h2>Meu Portfólio Cyberpunk</h2>
+
+          <p>
+            Este portfólio foi criado com HTML, CSS,
+            Python e Flask.
+          </p>
+
+        </div>
+        {% endif %}
+
+
+        <!-- PROJETO BANCO DE DADOS -->
+        {% if button_db %}
+        <div class="skills__project project">
+
+          <h2>Diário Digital</h2>
+
+          <p>
+            Desenvolvi um diário digital com Python,
+            Flask, SQLite e SQLAlchemy.
+          </p>
+
+          <p>
+            O projeto possui cadastro, login
+            e armazenamento de anotações.
+          </p>
+
+        </div>
+        {% endif %}
+
+      </div>
+
+    </section>
+
+    <!-- FEEDBACK -->
+    <section class="main__feedback feedback" id="feedback">
+
+      <h2 class="feedback__title">FEEDBACK</h2>
+
+      <form action="/#feedback" method="POST" class="feedback__form form">
+
+        <label for="email">
+          <input
+            type="email"
+            class="form__input"
+            name="email"
+            id="email"
+            placeholder="Digite seu e-mail"
+            required
+          />
+        </label>
+
+        <label for="text">
+          <textarea
+            name="text"
+            class="form__input"
+            id="text"
+            cols="70"
+            rows="10"
+            required
+            placeholder="Comentário"
+          ></textarea>
+        </label>
+
+        <button class="form__button" type="submit">
+          ENVIAR
+        </button>
+
+      </form>
+
+      <!-- CONFIRMAÇÃO DO FEEDBACK -->
+      {% if feedback_enviado %}
+      <p style="color: #00F5FF; text-align: center;">
+        Feedback recebido com sucesso!
+      </p>
+      {% endif %}
+
+    </section>
+
+  </main>
+
+  <footer></footer>
+
+</body>
+</html>
